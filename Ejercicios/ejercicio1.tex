@@ -1,0 +1,28 @@
+\section*{Una oruga es un árbol tal que al borrar todas las hojas se obtiene una trayectoria. Demuestre que un árbol es una oruga si y solo si si no contiene a la garra subdividida  como subgráfica inducida.}
+
+\begin{figure*}[!hbt]
+\centering
+\includegraphics[width=0.30\textwidth]{recursos/graf.png}
+% \caption{Intersección del paraboloide elíptico y el cilindro circular recto.}
+\label{fig:grafica subdividida}
+\end{figure*}
+
+Probaremos ambas implicaciones:\\
+\newline
+$\Longrightarrow$ Si un árbol es una oruga, entonces no contiene a la garra subdividida.\\
+\newline
+Sabemos por hipótesis que el árbol es una oruga, por lo tanto si borramos todos sus hojas obtendremos una trayectoria. \\
+\newline
+Ahora, podemos notar que de la garra subdividida al borrar todas sus hojas tenemos un árbol con 3 vértices de grado 1 y un vértice de grado 3. Es decir que podemos ver que al borrar todas sus hojas NO tenemos una trayectoria, por lo tanto la garra subdividida no es una oruga. Con esto se sigue que ninguna gráfica que contenga  a la garra subdivida no será una oruga ya que al borrar sus hojas no obtenemos una trayectoria, es decir, que una oruga no puede contener a la garra subdivida como queríamos ver. \\
+\newline
+
+$\Longleftarrow$ Si un árbol NO contiene a la garra subdivida, entonces, es una oruga. \\
+\newline
+Procediendo con la contrapositiva, tenemos que: \\
+Si un árbol NO es una oruga, entonces, contiene a la garra subdivida. \\
+\newline
+Para mostrar esto queremos encontrar 3 trayectorias de al menos longitud 2 que se unan en un vértice (es decir a la garra subdividida). Para esto tomamos al árbol $T$ y decimos que $T$ NO es una oruga, con esto sabemos que si borramos todas sus hojas (sus vértices de grado 1) no obtendremos una trayectoria, es deicr que para recorrer todos los vértices de la gráfica  restante a la que llamaremos $T'$ tendremos que "recorrer" alguno o algunos de los vértices más de una vez, lo que nos lleva a que hay al menos un vértice de grado 3. Demostraremos sin pérdida de generalidad que al tener este vértice pasa lo que queremos ver, puesto que si el grado es mayor a 3 también pasa lo que mostraremos. Por lo tanto a este vértices de grado 3 lo llamaremos $v$. \\
+\newline
+Sabemos que $v$ tiene entonces 3 vecinos, a estos los llamaremos $u_1$, $u_2$ y $u_3$. Para estos vértices  hay 2 casos, que sean hojas o no. En caso de que sean hojas, entonces, tiene mśa vértices y es claro que que en $T$ había una trayectoria mayor a 2, en otro caso si es uno de estos vértices en $T'$ es una hoja, esto quiere decir que en el árbol $T$ solo tenían un vecinos de grado 1, pero desde $v$ hasta el vecino que en $T'$ es una hoja podemos encontrar una trayectoria de longitud 2 como la buscabamos. Dado que an ambos casos encontramos la trayectorias que buscabamos y alguno de estos se cumple para $u_1$, $u_2$ y $u_3$, y así encontramos las 3 trayetorias que estabamos buscando. Así vemos que en $T$ estaba contenida la garra subdividida, asi como lo queríamos ver. \\
+\newline
+Por lo tanto hemos demostrado ambas implicaciones con lo que vimos que una oruga es un árbol tal que al borrar todas las hojas se obtiene una trayectoria. Demuestre que un árbol es una oruga si y solo si si no contiene a la garra subdividida  como subgráfica inducida. $\blacksquare$

@@ -1,0 +1,43 @@
+\section*{Dada una digráfica $D$, un orden topológico de $D$ es un orden lineal $v_1 < ... < v_n$ de su conjunto de vértices de tal forma que si $(v_i, v_j) \in A_D$ entonces $i < j$.}
+
+\textbf{a)} Demuestra que una digráfica tiene un orden topológico si y solo si no contiene ciclos dirigidos. \\
+\newline
+\textbf{b)} Exhiba un algoritmo de tiempo $O(|V| + |E|)$ para determinar si una digráfica tiene un orden topológico. En caso de existir, el algoritmo  debe devolver el orden topológico, En caso de no existir, el algoritmo debe devolver un ciclo dirigido. \\
+\newline
+\textbf{Para a):} Queremos ver que una digráfica tiene un orden topológico si y solo si no contiene ciclos dirigidos. \\
+\newline
+$\Longrightarrow$ Si una digráfica tiene un orden topológico, entonces, NO tiene ciclos dirigidos. \\
+\newline
+Po lo tanto sabemos que existe un orden topológico de los vértices: $v_1, v_2, ... , v_n$, es decir que, por definición de orden topológico, si hay una arista dirigida $(v_i, v_j) \in E(v_i,v_j)$ entonces  $i < j$.  \\
+\newline
+Ahora procediendo por contradicción, decimos que $D$ tiene un ciclo dirigido $C = (v_1, v_2, ... , v_n, v_1)$, es decir, esto implicaría que $v_1 < v_n$, pero también que $v_n < v_1$, sabemos que $v_1$ lo cual es una contradicción, con lo que vemos que si tenemos un orden topológico no podemos tener ciclos dirigidos. \\
+\newline
+$\Longleftarrow$ Si $D$ NO contiene un ciclo dirigido, entonces, $D$ tiene un orden topológico. \\
+\newline
+Si \( G \) no contiene ciclos dirigidos, entonces tiene un orden topológico. Demostraremos esta implicación por inducción sobre el número de vértices \( n = |V| \).
+\textbf{}{Caso base: \( n = 0 \)} \\
+Si el grafo no tiene vértices, el orden topológico es la lista vacía. El enunciado es trivialmente cierto. \\
+\newline
+\textbf{Paso inductivo} \\
+Supongamos que todo grafo dirigido acíclico con \( n-1 \) vértices tiene un orden topológico. Sea \( G = (V, E) \) un grafo dirigido acíclico con \( n \) vértices.
+Como \( G \) no tiene ciclos, existe al menos un vértice \( v \in V \) sin predecesores (es decir, sin aristas entrantes). Esto es una propiedad conocida de los DAGs (grafos dirigidos acíclicos).
+Eliminamos el vértice \( v \) y todas sus aristas salientes del grafo. Denotamos el subgrafo resultante como \( G' \). Como la eliminación de vértices no puede introducir ciclos, \( G' \) también es acíclico y tiene \( n - 1 \) vértices. \\
+\newline
+Por la hipótesis inductiva, \( G' \) tiene un orden topológico:
+\[
+v_1', v_2', \dots, v_{n-1}'
+\]
+Insertamos \( v \) al principio de esta lista. Como \( v \) no tenía predecesores en \( G \), no violamos ninguna relación de precedencia. Entonces, la lista:
+\[
+v, v_1', v_2', \dots, v_{n-1}'
+\]
+es un orden topológico válido para \( G \). \\
+\newline
+Así, quedan demostradas ambas implicaciones con lo que la proposición es cierta. $\blacksquare$ \\
+\newline
+
+
+\textbf{Para b)} Haciendo el algoritmo para demostrar si una digráfica tiene un orden topológico. \\
+\newline
+
+
