@@ -1,0 +1,30 @@
+\boldmath 
+\section*{Sean G una gráfica conexa y $x$ un vértice de $G$. Un  árbol generador $T$ de $G$ es llamado un
+$x$-árbol de distancia si para todo vértice y de $G$ se tiene que $dT (x, y) = dG(x, y)$.}
+\begin{itemize}
+    
+\item[(a)] \textbf{Sin usar BFS, demuestre que para cualquier vértice $x$, la gráfica $G$ tiene un $x$-árbol de
+distancia.}
+Sea $G$ una gráfica conexa y $x$ un vértice. Para cada uno de los vértices $y \neq x$, sea la distancia minima de $x$ a $y$, es $dG(x,y)$. 
+
+Tal que para cada $y \neq x$, elegimos un vecino de $y$ , en $z$ de tal manera que: \[dG(x,z) = dG(x,y)-1 \] De manera que en subgráfo $T$ con los mismos vértices de $G$ y áristas \({y,z}\) para cada $y \neq x$ (de donde elegimos $z$) 
+\\
+
+Demostracion\\
+Para cualquier $y$, el camino único en $T$ de $x$ a $y$  es $x = v_0, v_1, ..., v_k = y$, donde $v_{i+1}$ es el vecino que vamos a elegir para $v_i$.\\ Ya que $K = dG(xy)$. Así mismo $dr(x,y) = K = dG(x,y)$, y como $T$ es una subgráfica de $G$, $dG(x,y)$ de manera que $dG(x,y) \leq dr(x,y)$. Y como $dr(x,y) = d(x,y)$, así se cumple la igualdad.\\
+\\
+Por tanto queda demostrado que $G$ tiene un $x$-arbol distancia.$\blacksquare$ 
+\item[(b)] \textbf{Demuestre que toda gráfica conexa de diámetro $d$ tiene un  árbol generador de diámetro
+a lo más $2d$.}
+Para cualquier par de vértices $u,v$ en $T$ existe un $dr(u,v) \leq dr(u,x)+dr(x,v)$ (por desigualdad).
+
+Como $T$ es $x$-árbol de distancia:\[dr(u,x) = dG(u,x) \ \text{y} \ dr(x,u) = dG(x,u)\]
+
+De manera que el diametro $d$ de $G$ limita las distancia: \[dG(u,x) \leq d \ \text{y} \ dG(x,v)\leq d \]
+
+Al sustituir tenemos que:
+\[dr(u,v) \leq dG(u,x) + dG(x,v)\leq d + d 2d\]
+
+Por tanto: Para todo $(u,v)$ de $T$ diámetro es $\leq 2d $. $\blacksquare$
+\end{itemize}
+\unboldmath
