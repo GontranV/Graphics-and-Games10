@@ -1,0 +1,57 @@
+\boldmath
+\section*{Sea $D$ una digráfica en la que $d^-(v) = d^+(v)$ para cada vértice $v$
+de $D$, excepto para un par de vértices $x$ y $y$, en los que $d^+(x) - d^-(x) = k = d^-(y) - d^+(y)$.
+Demuestre que $D$ contiene $k xy$-trayectorias dirigidas ajenas por flechas.}
+\unboldmath
+\begin{enumerate}
+   
+\item[] Hacemos inducción fuerte sobre \( k \in \mathbb{N} \).
+
+\medskip
+
+\text{Caso base:} \( k = 1 \). Sea \( (x,a) \) un arco saliente de \( x \).
+
+\begin{itemize}
+    \item[] Si \( a = y \), entonces \( (x,y) \) es una trayectoria dirigida de \( x \) a \( y \), y no se requiere más.
+    
+    \item[] Si \( a \neq y \), consideramos el digrafo \( D' = D \setminus \{(x,a)\} \). Entonces:
+    \[
+    d^+(x) - d^-(x) = 0, \quad d^+(a) - d^-(a) = 1, \quad d^-(y) - d^+(y) = 1
+    \]
+    Todos los demás vértices tienen balance cero, por lo que por hipótesis (caso base con desequilibrio entre \( a \) y \( y \)), existe una trayectoria dirigida \( P \) de \( a \) a \( y \) en \( D' \). Entonces \( (x,a) \circ P \) es una trayectoria de \( x \) a \( y \) en \( D \).
+\end{itemize}
+
+\medskip
+
+\text{Paso inductivo:} Supongamos que el enunciado es válido para todo \( m < k \). Mostraremos que es válido para \( k \).
+
+Sea \( (x,a) \) un arco saliente de \( x \).
+
+\begin{itemize}
+    \item[] \text{Caso 1:} Si \( a = y \), eliminamos el arco \( (x,y) \), y obtenemos el digrafo \( D' \) con:
+    \[
+    d^+(x) - d^-(x) = k-1, \quad d^-(y) - d^+(y) = k-1
+    \]
+    Todos los demás vértices conservan balance cero. Por hipótesis inductiva, \( D' \) contiene \( k-1 \) trayectorias dirigidas disjuntas de \( x \) a \( y \). Añadiendo la trayectoria unitaria \( (x,y) \), obtenemos \( k \) trayectorias disjuntas.
+
+    \item[] \text{Caso 2:} Si \( a \neq y \), consideramos el digrafo \( D' = D \setminus \{(x,a)\} \). Entonces:
+    \[
+    d^+(x) - d^-(x) = k-1, \quad d^+(a) - d^-(a) = 1, \quad d^-(y) - d^+(y) = k
+    \]
+    Todos los demás vértices siguen con balance cero. Aplicamos la hipótesis inductiva para \( m = 1 \) al par \( a, y \): existe una trayectoria dirigida \( P \) de \( a \) a \( y \) en \( D' \).
+
+    Eliminamos todos los arcos de \( P \) y definimos \( D'' = D' \setminus A(P) \). En \( D'' \):
+    \[
+    d^+(x) - d^-(x) = k-1, \quad d^+(a) - d^-(a) = 0, \quad d^-(y) - d^+(y) = k - 1
+    \]
+    Nuevamente, todos los demás vértices tienen balance cero. Aplicamos la hipótesis inductiva a \( D'' \) para \( k-1 \): existen \( k-1 \) trayectorias disjuntas de \( x \) a \( y \) en \( D'' \).
+
+    Como los arcos de \( (x,a) \circ P \) fueron eliminados antes de construir las otras trayectorias, todas son ajenas por flechas.
+\end{itemize}
+
+\medskip
+
+\noindent
+Por el principio de inducción fuerte, el resultado es válido para todo \( k \in \mathbb{N} \).
+\end{enumerate}
+\newpage

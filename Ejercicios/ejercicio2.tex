@@ -1,0 +1,56 @@
+\section*{Sea $G$ un árbol con bipartición $(X, Y)$. Demuestre que si $|X| \leq |Y|$, entonces $G$ tiene una
+hoja en $XY$ , y si $|X| = |Y|$, entonces hay una hoja en $X$ y una en $Y$ .}
+\begin{enumerate}
+    
+\item[] Supongamos por contradicción que $G$ no tiene hojas en $Y$. Entonces, todo vértice en $Y$ tiene grado al menos 2.
+
+Como $G$ es un árbol, sabemos que:
+\[
+|E(G)| = |V(G)| - 1 = |X| + |Y| - 1
+\]
+
+Por otro lado, como $G$ es bipartito con bipartición $(X, Y)$, toda arista conecta un vértice en $X$ con uno en $Y$. Por lo tanto, la suma de los grados de los vértices en $Y$ cuenta exactamente una vez cada arista:
+\[
+\sum_{v \in Y} \deg(v) = |E(G)|
+\]
+
+Pero por hipótesis, $\deg(v) \geq 2$ para todo $v \in Y$, así que:
+\[
+|E(G)| \geq 2|Y|
+\]
+
+Combinando ambas expresiones:
+\[
+|X| + |Y| - 1 \geq 2|Y| \Rightarrow |X| \geq |Y| + 1
+\]
+
+Esto contradice la hipótesis \( |X| \leq |Y| \). Por tanto, nuestra suposición es falsa y debe existir al menos una hoja en \(Y\).
+
+\medskip
+
+Ahora consideremos el caso en que \( |X| = |Y| = n \). Entonces:
+\[
+|V(G)| = 2n, \quad |E(G)| = 2n - 1
+\]
+
+\begin{itemize}
+    \item[] \textit{Hoja en \(Y\):} Supongamos que no hay hojas en \(Y\). Entonces cada vértice en \(Y\) tiene grado al menos 2:
+    \[
+    |E(G)| \geq \sum_{v \in Y} \deg(v) \geq 2n
+    \]
+    Pero esto contradice que \( |E(G)| = 2n - 1 \). Por tanto, debe haber al menos una hoja en \(Y\).
+
+    \item[] \textit{Hoja en \(X\):} Supongamos que no hay hojas en \(X\). Entonces cada vértice en \(X\) tiene grado al menos 2:
+    \[
+    |E(G)| \geq \sum_{v \in X} \deg(v) \geq 2n
+    \]
+    Nuevamente obtenemos una contradicción con \( |E(G)| = 2n - 1 \). Por tanto, debe haber al menos una hoja en \(X\).
+\end{itemize}
+
+\medskip
+
+\noindent
+Por tanto, todo árbol bipartito con bipartición \((X, Y)\), si \( |X| \leq |Y| \), entonces existe al menos una hoja en \(Y\). Y si \( |X| = |Y| \), entonces hay al menos una hoja en cada parte de la bipartición.
+$\blacksquare$
+\end{enumerate}
+\newpage
