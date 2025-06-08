@@ -39,5 +39,10 @@ Así, quedan demostradas ambas implicaciones con lo que la proposición es ciert
 
 \textbf{Para b)} Haciendo el algoritmo para demostrar si una digráfica tiene un orden topológico. \\
 \newline
+La idea general del algoritmo es recorrer la digráfica  por los vértices, en si lo que buscamos es poder reconstruir la gráfica completa sin haber pasado por ciclos, pero en caso de encontrar uno lo regresamos y automaticamente sabemos que no tiene un orden topológico. \\
+\newline
+Primero coloreamos a los vértices de blanco, esto para indicar que no se han explorado en absoluto. Luego recorreremos la gráfica mientras pintamos a los vertices de gris cuando aun se estan explorando, y de negro al haber explorado por completo todas sus aristas, iremos asignando el padre para cada vértice, pero si al estar en un vértice vemos que esto nos dirige a un vértice que previamente habiamos pintado de negro esto nos llevará a un ciclo dirigido, con lo cual lo regresamos, en caso de no caer en este caso regresaremos el orden topológico.\\
+\newline 
+Podemos notar que la complejidad del algoritmo es $O(|V| + |E|)$. ya que cada vértice se visita  una vez (cambiando su color de blanco a gris y luego a negro), y en ese momento exploramos todas las aristas salientes de dicho vértice solo una vez; por tanto, el tiempo total dedicado a procesar vértices es $O(|V|)$ y el de explorar aristas es $O(|E|)$. Ya que esta basado en DFS preservamos esta complejidad en el algoritmo.
 
 
